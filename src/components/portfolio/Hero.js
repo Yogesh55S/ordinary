@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { hero } from '@/data/portfolio';
+import PendulumHeadline from './PendulumHeadline';
 
 /**
  * Minimal wordmark hero. Every animation is a CSS keyframe (not JS), so the intro
@@ -40,7 +41,9 @@ export default function Hero() {
       </svg>
 
       <div className="ol-hero__stage">
-        <h1 className="ol-hero__title">
+        {/* The animated headline is aria-hidden; this is the real heading. */}
+        <h1 className="ol-sr-only">{wordmark.alt}</h1>
+        <PendulumHeadline>
           <span className="ol-mark ol-in" style={{ aspectRatio: `${wordmark.width} / ${wordmark.height}` }}>
             <Image
               className="ol-mark__word"
@@ -72,7 +75,7 @@ export default function Hero() {
               </span>
             ))}
           </span>
-        </h1>
+        </PendulumHeadline>
       </div>
 
       <div className="ol-hero__foot ol-in">

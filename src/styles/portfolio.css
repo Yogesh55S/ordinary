@@ -590,6 +590,35 @@ html[data-ol-intro='wait'] body::after {
 .ol-mark__whisker--r img { animation: ol-whisk-r 2.8s ease-in-out infinite; }
 .ol-mark:hover .ol-mark__whisker img { animation-duration: 0.9s; }
 
+/* ── Hero pendulum headline (PendulumHeadline.js) ──────────────────────────
+   Sits where the headline was. JS positions the pendulum and writes its transform
+   and the layer masks each frame. Before hydration only the first layer shows. */
+.ol-ph { display: grid; width: min(920px, 100%); place-items: center; }
+.ol-ph__layer { grid-area: 1 / 1; width: 100%; display: flex; justify-content: center; visibility: hidden; }
+.ol-ph__layer:first-child { visibility: visible; }
+.ol-ph__text {
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(28px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ol-ink);
+}
+.ol-ph__text span {
+  display: block;
+  font-family: var(--font-caveat), Caveat, cursive;
+  font-weight: 700;
+  font-size: 1.2em;
+  letter-spacing: 0;
+  color: var(--ol-red);
+}
+.ol-ph__pend { position: absolute; width: 0; height: 0; z-index: 1; pointer-events: none; will-change: transform; }
+.ol-ph__pend svg { position: absolute; top: 0; overflow: visible; }
+.ol-ph__bob { fill: var(--ol-ink); }
+/* Soft drop shadow: a blurred, faint copy of the rig, offset in screen space by JS. */
+.ol-ph__pend--shadow { z-index: 0; opacity: 0.22; filter: blur(5px); }
+
 .ol-hero__foot {
   position: relative;
   width: 100%;
